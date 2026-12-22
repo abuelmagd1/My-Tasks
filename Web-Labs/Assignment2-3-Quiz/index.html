@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Quiz</title>
+<link rel="stylesheet" href="style.css">
+<script src="constants.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header><h1>Adopt a dog and we'll reveal a deep truth about you</h1><span class="circle"></span></header>
+<section id="q-one">
+<h2>Pick a pup:</h2>
+<div class="grid">
+<div class="choice" data-choice-id="golden" data-question-id="one">
+  <img src="https://placehold.co/300x300?text=Golden" alt="Golden">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+<div class="choice" data-choice-id="poodle" data-question-id="one">
+  <img src="https://placehold.co/300x300?text=Poodle" alt="Poodle">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+<div class="choice" data-choice-id="husky" data-question-id="one">
+  <img src="https://placehold.co/300x300?text=Husky" alt="Husky">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+</div>
+</section>
+<section id="q-two">
+<h2>Pick a dog bed:</h2>
+<div class="grid">
+<div class="choice" data-choice-id="golden" data-question-id="two">
+  <img src="https://placehold.co/300x300?text=Crate" alt="Crate">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+<div class="choice" data-choice-id="poodle" data-question-id="two">
+  <img src="https://placehold.co/300x300?text=Pillow" alt="Pillow">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+<div class="choice" data-choice-id="husky" data-question-id="two">
+  <img src="https://placehold.co/300x300?text=Round" alt="Round">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+</div>
+</section>
+<section id="q-three">
+<h2>Pick a toy:</h2>
+<div class="grid">
+<div class="choice" data-choice-id="golden" data-question-id="three">
+  <img src="https://placehold.co/300x300?text=Rope" alt="Rope">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+<div class="choice" data-choice-id="poodle" data-question-id="three">
+  <img src="https://placehold.co/300x300?text=Squeaker" alt="Squeaker">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+<div class="choice" data-choice-id="husky" data-question-id="three">
+  <img src="https://placehold.co/300x300?text=Ball" alt="Ball">
+  <img class="box" src="images/unchecked.png" alt="">
+</div>
+</div>
+</section>
+<div id="result" hidden><h2 id="title"></h2><p id="text"></p><button id="restart">Restart quiz</button></div>
+</body>
+</html>

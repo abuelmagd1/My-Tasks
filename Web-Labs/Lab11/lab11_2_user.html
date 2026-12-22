@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random User</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}body{text-align:center}
+</style>
+</head>
+<body>
+<button id="fetch-btn">Fetch Random User</button><div id="user-profile"></div>
+<script>
+document.getElementById('fetch-btn').addEventListener('click',()=>{
+  fetch('https://randomuser.me/api/')
+    .then(res=>res.json())
+    .then(data=>{
+      const u=data.results[0];
+      const img=document.createElement('img'), h1=document.createElement('h1'), p=document.createElement('p');
+      img.src=u.picture.large; h1.textContent=`${u.name.first} ${u.name.last}`; p.textContent=u.email;
+      document.getElementById('user-profile').replaceChildren(img,h1,p);
+    })
+    .catch(err=>console.error(err));
+});
+</script>
+</body>
+</html>

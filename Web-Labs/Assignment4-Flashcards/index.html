@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<div id="menu"><h1>Flashcards</h1></div>
+<div id="game" hidden><div id="card"></div><p><span id="right">0</span> right<br><span id="wrong">0</span> wrong</p></div>
+<div id="results" hidden><h1>Results</h1><h2><span class="percent"></span>%</h2>
+<p><span class="correct"></span> right<br><span class="incorrect"></span> wrong</p>
+<button class="continue"></button> <button class="to-menu">Back to menu</button></div>
+<script src="constants.js"></script><script src="main.js"></script>
+</body>
+</html>

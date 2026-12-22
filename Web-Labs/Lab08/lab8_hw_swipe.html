@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swipe Gallery</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}body{text-align:center}.gallery{display:flex;justify-content:center;align-items:center;gap:8px;overflow:hidden}img{width:60vw;max-width:500px;min-width:0;transition:transform .3s}
+</style>
+</head>
+<body>
+<div class="gallery"><button id="prev">Previous</button><img id="photo" alt="Gallery image"><button id="next">Next</button></div>
+<p id="count"></p>
+<script>
+const images=[1,2,3,4,5].map(n=>`https://placehold.co/500x300?text=Image+${n}`);
+const photo=document.getElementById('photo'); let i=0,startX=0;
+function show(dir){
+  i=(i+dir+images.length)%images.length;
+  photo.src=images[i];
+  document.getElementById('count').textContent=`${i+1} of ${images.length}`;
+  if(dir) photo.animate([{transform:`translateX(${dir*100}px)`},{transform:'none'}],300);
+}
+document.getElementById('prev').onclick=()=>show(-1);
+document.getElementById('next').onclick=()=>show(1);
+photo.addEventListener('touchstart',e=>startX=e.touches[0].clientX);
+photo.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+photo.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>50)show(d>0?-1:1);});
+show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whack-a-Mole</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}#board{display:grid;grid-template-columns:repeat(3,100px);gap:10px}.hole{height:100px;border-radius:50%;background:#6b46c1;overflow:hidden}.mole{height:80px;margin:20px 10px 0;border-radius:50%;background:#f6ad55;transform:translateY(100px)}.up{animation:popUp .3s forwards}.down{animation:popUp .3s reverse forwards}.hit{animation:whacked .3s forwards}@keyframes popUp{from{transform:translateY(100px) scale(.5)}to{transform:none}}@keyframes whacked{from{transform:none}to{transform:scale(0)}}
+</style>
+</head>
+<body>
+<p>Score: <span id="score">0</span></p><div id="board"></div>
+<script>
+let score=0;
+class Mole{
+  constructor(board){
+    const hole=document.createElement('div'); hole.className='hole';
+    this.el=document.createElement('div'); this.el.className='mole';
+    hole.appendChild(this.el); board.appendChild(hole);
+    this.active=false; this.busy=false;
+    this.el.addEventListener('click',()=>{
+      if(!this.active) return;
+      this.active=false; this.el.className='mole hit';
+      document.getElementById('score').textContent=++score;
+    });
+  }
+  showAndHide(){
+    if(this.busy) return;
+    this.busy=this.active=true; this.el.className='mole up';
+    setTimeout(()=>{if(this.active)this.el.className='mole down';this.active=false;},1000);
+    setTimeout(()=>this.busy=false,1400);
+  }
+}
+const moles=Array.from({length:9},()=>new Mole(document.getElementById('board')));
+setInterval(()=>moles[Math.floor(Math.random()*moles.length)].showAndHide(),800);
+</script>
+</body>
+</html>

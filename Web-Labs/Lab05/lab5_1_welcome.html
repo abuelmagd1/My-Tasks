@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:1rem;background:#eef2f7;color:#1f2937}
+</style></head><body>
+<h1 id="welcome-message"></h1>
+<script>
+const hour=new Date().getHours();
+const msg=document.getElementById('welcome-message');
+if(hour>=5&&hour<12) msg.textContent='Good Morning!';
+else if(hour>=12&&hour<18) msg.textContent='Good Afternoon!';
+else msg.textContent='Good Evening!';
+</script></body></html>

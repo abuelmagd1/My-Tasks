@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass Game</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:1rem;background:#eef2f7;color:#1f2937}
+.compass{display:table;border-spacing:10px}
+.compass > div{display:table-row}
+.compass > div > div{display:table-cell;width:60px;height:60px;text-align:center;vertical-align:middle;color:red;font-size:1.5rem;font-weight:bold}
+.compass button{width:45px;height:45px;font-size:1.3rem}
+.diagonal{transform:rotate(-45deg)}
+input[type=text]{width:2ch;padding:0;text-align:center}
+</style></head><body>
+<h1>Compass Game</h1>
+<noscript><p style="color:red">Warning: please enable JavaScript.</p></noscript>
+<p>The direction letters on the "compass" are scrambled. Press the arrows to properly position the direction letters.</p>
+<div class="compass">
+<div><div><button class="diagonal" onclick="swap('top','left')">&#8596;</button></div><div id="top">S</div><div></div></div>
+<div><div id="left">E</div><div><button onclick="swap('left','right')">&#8596;</button></div><div id="right">W</div></div>
+<div><div></div><div id="bottom">N</div><div><button class="diagonal" onclick="swap('right','bottom')">&#8596;</button></div></div>
+</div>
+<p>To restart the game, press <i>Restart</i>, enter N, S, E, and W in any order in the boxes below, and then press <i>Update</i>.</p>
+<button onclick="restart()">Restart</button>
+<p>Top: <input type="text" maxlength="1" size="1" id="topIn" disabled>
+Left: <input type="text" maxlength="1" size="1" id="leftIn" disabled>
+Right: <input type="text" maxlength="1" size="1" id="rightIn" disabled>
+Bottom: <input type="text" maxlength="1" size="1" id="bottomIn" disabled></p>
+<button id="update" onclick="update()" disabled>Update</button>
+<script>
+const dirs=['top','left','right','bottom'];
+const el=id=>document.getElementById(id);
+function swap(a,b){[el(a).textContent,el(b).textContent]=[el(b).textContent,el(a).textContent];}
+function setDisabled(v){dirs.forEach(d=>el(d+'In').disabled=v);el('update').disabled=v;}
+function restart(){dirs.forEach(d=>{el(d).textContent='';el(d+'In').value='';});setDisabled(false);}
+function update(){dirs.forEach(d=>el(d).textContent=el(d+'In').value.toUpperCase());setDisabled(true);}
+</script></body></html>

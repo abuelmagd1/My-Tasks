@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draggable</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}#box{width:80px;height:80px;background:#10b981;touch-action:none;cursor:grab}
+</style>
+</head>
+<body>
+<div id="box"></div>
+<script>
+const box=document.getElementById('box'); let drag=false,x=0,y=0,sx,sy;
+const point=e=>e.touches?e.touches[0]:e;
+function start(e){e.preventDefault();drag=true;sx=point(e).clientX-x;sy=point(e).clientY-y;}
+function move(e){if(!drag)return;x=point(e).clientX-sx;y=point(e).clientY-sy;box.style.transform=`translate(${x}px,${y}px)`;}
+const end=()=>drag=false;
+box.addEventListener('mousedown',start); box.addEventListener('touchstart',start,{passive:false});
+document.addEventListener('mousemove',move); document.addEventListener('touchmove',move);
+document.addEventListener('mouseup',end); document.addEventListener('touchend',end);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated To-Do</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}.fade-in{animation:fadeIn .5s}@keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<input id="task"> <button id="add">Add Task</button><ul id="list"></ul>
+<script>
+class TodoItem{
+  constructor(text){this.text=text;}
+  createHtmlElement(){const li=document.createElement('li');li.textContent=this.text;li.className='fade-in';return li;}
+}
+const input=document.getElementById('task');
+document.getElementById('add').addEventListener('click',()=>{
+  if(!input.value.trim()) return;
+  document.getElementById('list').appendChild(new TodoItem(input.value).createHtmlElement());
+  input.value='';
+});
+</script>
+</body>
+</html>

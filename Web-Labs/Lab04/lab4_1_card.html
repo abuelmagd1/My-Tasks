@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Card</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:1rem;background:#eef2f7;color:#1f2937}
+.card{display:flex;flex-direction:column;gap:1rem;max-width:700px;margin:auto;padding:1rem;background:#fff;border-radius:8px}
+.image{min-height:150px;display:flex;justify-content:center;align-items:center;background:#60a5fa;color:#fff}
+@media(min-width:640px){.card{flex-direction:row}.image{flex:0 0 200px}.content{flex:1}}
+</style></head><body>
+<div class="card"><div class="image">Product Image</div>
+<div class="content"><h2>Product Title</h2><p>A short description of the product.</p></div></div>
+</body></html>

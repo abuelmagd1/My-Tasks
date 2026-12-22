@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:1rem;background:#eef2f7;color:#1f2937}
+h1{text-align:center}
+.grid-container{display:grid;grid-template-columns:1fr;gap:1rem}
+.project{background:#fff;border:1px solid #1d4ed8;padding:1rem;text-align:center}
+@media(min-width:640px){.grid-container{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1025px){.grid-container{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<h1>My Portfolio</h1>
+<div class="grid-container">
+<div class="project"><h3>Project One</h3><p>First project.</p></div>
+<div class="project"><h3>Project Two</h3><p>Second project.</p></div>
+<div class="project"><h3>Project Three</h3><p>Third project.</p></div>
+<div class="project"><h3>Project Four</h3><p>Fourth project.</p></div>
+</div></body></html>

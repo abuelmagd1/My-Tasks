@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadratic Equation Roots</title>
+<style>input{width:5rem}input:focus:invalid,input.bad{border:2px solid red;outline:none}</style></head><body>
+<h1>Quadratic Equation Roots Calculator</h1>
+<p>ax<sup>2</sup> + bx + c = 0. Values are integers from -99 to 99, and a is non-zero.</p>
+<label for="a"><var>a</var>:</label> <input type="number" id="a" min="-99" max="99" step="1" required>
+<label for="b"><var>b</var>:</label> <input type="number" id="b" min="-99" max="99" step="1" required>
+<label for="c"><var>c</var>:</label> <input type="number" id="c" min="-99" max="99" step="1" required>
+<p><button id="calc">Calculate roots</button></p><p id="out"></p>
+<script>
+const $=id=>document.getElementById(id);
+$('a').addEventListener('input',()=>$('a').setCustomValidity($('a').value==='0'?'a must be non-zero':''));
+$('calc').addEventListener('click',()=>{
+  let errors='';
+  ['a','b','c'].forEach(n=>{
+    const ok=$(n).checkValidity();
+    $(n).classList.toggle('bad',!ok);
+    if(!ok) errors+=`Invalid entry for ${n}. Must be ${n==='a'?'a non-zero':'an'} integer between -99 and +99.\n`;
+  });
+  if(errors){$('out').textContent='';alert(errors);return;}
+  const [a,b,c]=['a','b','c'].map(n=>Number($(n).value)), d=b*b-4*a*c;
+  if(d<0) $('out').textContent="Solution: x's roots are imaginary";
+  else if(d===0) $('out').textContent=`Solution: x = ${(-b/(2*a)).toFixed(3)}`;
+  else $('out').textContent=`Solution: x = ${((-b+Math.sqrt(d))/(2*a)).toFixed(3)}, x = ${((-b-Math.sqrt(d))/(2*a)).toFixed(3)}`;
+});
+</script></body></html>

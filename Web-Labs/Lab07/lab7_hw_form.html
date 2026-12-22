@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Username</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:1rem;background:#eef2f7;color:#1f2937}
+form{max-width:320px;margin:auto}input,button{width:100%;padding:.5rem;margin:.3rem 0}
+input:invalid{border:2px solid #dc2626}
+.text-red-500{color:#ef4444}.text-green-500{color:#22c55e}
+</style></head><body>
+<form id="form"><label for="user">Username</label>
+<input id="user" minlength="5" required autocomplete="off">
+<div id="feedback"></div><button id="submit" disabled>Submit</button></form>
+<script>
+const user=document.getElementById('user'), fb=document.getElementById('feedback'), btn=document.getElementById('submit');
+user.addEventListener('keyup',()=>{
+  const v=user.value;
+  let msg='Username is valid!', ok=false;
+  if(v.length<5) msg='Username must be at least 5 characters.';
+  else if(!/^[A-Za-z0-9]+$/.test(v)) msg='Username can only contain letters and numbers.';
+  else ok=true;
+  fb.textContent=msg;
+  fb.classList.remove('text-red-500','text-green-500');
+  fb.classList.add(ok?'text-green-500':'text-red-500');
+  btn.disabled=!ok;
+});
+document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
+</script></body></html>

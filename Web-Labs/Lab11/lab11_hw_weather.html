@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}
+</style>
+</head>
+<body>
+<input id="city" placeholder="City"> <button id="search">Search</button>
+<div id="loading" hidden>Loading...</div><div id="out"></div>
+<script>
+const API_KEY='PUT_YOUR_KEY_HERE';
+function createWeatherCache(){
+  const cache={};
+  return async city=>{
+    const key=city.toLowerCase();
+    if(cache[key]) return cache[key];
+    const res=await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}`);
+    if(!res.ok) throw new Error(res.status===404?'City not found':res.status===401?'Invalid API key':'Request failed');
+    return cache[key]=await res.json();
+  };
+}
+const getWeather=createWeatherCache(), $=id=>document.getElementById(id);
+$('search').addEventListener('click',async()=>{
+  const city=$('city').value.trim(); if(!city) return;
+  $('loading').hidden=false; $('out').textContent='';
+  try{
+    const d=await getWeather(city), img=document.createElement('img');
+    img.src=`https://openweathermap.org/img/wn/${d.weather[0].icon}@2x.png`;
+    $('out').replaceChildren(`${d.name}: ${(d.main.temp-273.15).toFixed(1)}°C, ${d.weather[0].main}`,img);
+  }catch(e){$('out').textContent='Error: '+e.message;}
+  finally{$('loading').hidden=true;}
+});
+</script>
+</body>
+</html>

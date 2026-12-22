@@ -1,0 +1,11 @@
+Lab 8 homework
+1) alert('exclamation = "Holy Cow!"\nexclamationUpper = "' + "Holy Cow!".toUpperCase() + '"\nexclamationLower = "' + "Holy Cow!".toLowerCase() + '"');
+2) name.length() throws a TypeError because length is a property, so the following lines do not run.
+   With name.length: var1 = 14, var2 = "n", var3 = 3, var4 = 7, var5 = 13.
+3) Give the form an id and set the button's form attribute: <button type="submit" form="myForm">.
+
+Lab 9: why rem?
+rem is relative to the root font size. If the root size is left to the browser (or set as a percentage), text follows the user's font settings, which helps accessibility, and the whole page scales consistently. Note: a root size fixed in px, as the lab asks, overrides that preference.
+
+Lab 9: viewport tag
+Without it, a phone lays the page out on a wide virtual screen and shrinks it, so text is tiny. width=device-width matches the layout to the device and initial-scale=1.0 sets 100% zoom, so media queries work as intended. A 960px fixed container will still scroll sideways; use max-width for a mobile layout.

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}#player{width:50px;height:50px;background:#4f46e5;transition:transform .2s}
+</style>
+</head>
+<body>
+<div id="player"></div>
+<script>
+const player=document.getElementById('player'); let x=0,y=0;
+const moves={ArrowUp:[0,-20],ArrowDown:[0,20],ArrowLeft:[-20,0],ArrowRight:[20,0]};
+document.addEventListener('keydown',e=>{
+  if(!moves[e.key]) return;
+  e.preventDefault(); x+=moves[e.key][0]; y+=moves[e.key][1];
+  player.style.transform=`translate(${x}px, ${y}px)`;
+});
+</script>
+</body>
+</html>

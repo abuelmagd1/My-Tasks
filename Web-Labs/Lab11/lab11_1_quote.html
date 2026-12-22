@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotes</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:1rem}
+</style>
+</head>
+<body>
+<button id="generate-btn">Generate Quote</button><div id="quote-display"></div>
+<script>
+const quotes=['Keep learning.','Practice makes progress.','Start small.','Read the error message.','Test your code.'];
+function createQuoteGenerator(){
+  let lastIndex=-1;
+  return function(){
+    let i=Math.floor(Math.random()*quotes.length);
+    while(i===lastIndex) i=Math.floor(Math.random()*quotes.length);
+    lastIndex=i; return quotes[i];
+  };
+}
+const getNewQuote=createQuoteGenerator();
+document.getElementById('generate-btn').addEventListener('click',()=>document.getElementById('quote-display').textContent=getNewQuote());
+</script>
+</body>
+</html>
