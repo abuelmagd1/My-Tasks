@@ -1,8 +1,10 @@
-﻿# Web Programming Labs
+# Web Programming Labs
 
 | Folder | Content |
 |---|---|
-| Lab02 | Newspaper page |
+| Lab01 | Galley menu, Park bookstore |
+| Lab02 | Societal quotes, Newspaper page |
+| Lab03 | Check mark list, Fan club, HW1 answers |
 | Lab04 | Flexbox card, Grid portfolio, Responsive navbar |
 | Lab05 | Welcome message, Card color, Tip calculator |
 | Lab06 | Compass game |
@@ -11,4 +13,4 @@
 | Lab09 | Position, rem units, Viewport |
 | Lab10 | CSS animations, Whack-a-mole |
 | Lab11 | Closures, Fetch API, Weather app |
-| Assignments | Listicle, Quiz, Flashcards |
+| Assignments | HW0, Listicle, Quiz, Flashcards |

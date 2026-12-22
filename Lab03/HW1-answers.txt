@@ -1,0 +1,15 @@
+HW1
+
+1) Which CSS property makes an aside share a line with another element?
+The float property, for example:  aside { float: right; }
+The following content then wraps around the aside on the same line.
+(display: inline-block on both elements, or display: flex on their parent, also works.)
+
+2) Child selector vs. descendant selector
+Child selector (A > B): selects B elements that are direct children of A only.
+Example:  div > p { color: red; }
+In <div><p>one</p><section><p>two</p></section></div> only "one" turns red.
+
+Descendant selector (A B): selects every B element inside A, at any depth.
+Example:  div p { color: blue; }
+In the same HTML both "one" and "two" turn blue.
