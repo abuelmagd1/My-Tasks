@@ -1,4 +1,4 @@
-﻿Lab 4 - Which Flexbox properties did you use and why?
+Lab 4 - Which Flexbox properties did you use and why?
 - display: flex makes the card a flex container.
 - flex-direction: column is the mobile-first default, so the image sits above the text.
 - gap: 1rem adds space between the image and the content.

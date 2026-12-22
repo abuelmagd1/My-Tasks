@@ -20,6 +20,8 @@ function showResult() {
   const winner = two === three ? two : one; // majority, else first question
   document.getElementById('title').textContent = `You got: ${RESULTS_MAP[winner].title}`;
   document.getElementById('text').textContent = RESULTS_MAP[winner].contents;
+  const match = COMBOS[`${one}-${two}-${three}`];
+  document.getElementById('match').textContent = `Your exact match: ${match.title} - ${match.contents}`;
   result.hidden = false;
 }
 
