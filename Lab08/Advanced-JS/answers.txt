@@ -1,0 +1,5 @@
+﻿Lab 8 homework
+1) alert('exclamation = "Holy Cow!"\nexclamationUpper = "' + "Holy Cow!".toUpperCase() + '"\nexclamationLower = "' + "Holy Cow!".toLowerCase() + '"');
+2) name.length() throws a TypeError because length is a property, so the following lines do not run.
+   With name.length: var1 = 14, var2 = "n", var3 = 3, var4 = 7, var5 = 13.
+3) Give the form an id and set the button's form attribute: <button type="submit" form="myForm">.
